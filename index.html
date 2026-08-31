@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RYVO | Wear Your Way</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff;
+    color: #111;
+}
+
+
+/* =========================
+   TOP BAR
+========================= */
+
+.top-bar {
+    height: 41px;
+    background: #000;
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+    height: 84px;
+    background: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 4%;
+
+    border-bottom: 1px solid #eee;
+
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.logo {
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 70px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #111;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    opacity: 0.5;
+}
+
+
+/* NAV ICONS */
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+}
+
+
+/* SEARCH */
+
+.search-icon {
+    width: 24px;
+    height: 24px;
+
+    border: 2px solid #111;
+    border-radius: 50%;
+
+    display: block;
+    position: relative;
+}
+
+.search-icon::after {
+    content: "";
+
+    width: 10px;
+    height: 2px;
+
+    background: #111;
+
+    position: absolute;
+    right: -7px;
+    bottom: -4px;
+
+    transform: rotate(48deg);
+}
+
+
+/* USER */
+
+.user-icon {
+    width: 25px;
+    height: 25px;
+
+    position: relative;
+    display: block;
+}
+
+.user-icon::before {
+    content: "";
+
+    width: 11px;
+    height: 11px;
+
+    border: 1.8px solid #111;
+    border-radius: 50%;
+
+    position: absolute;
+    top: 0;
+    left: 7px;
+}
+
+.user-icon::after {
+    content: "";
+
+    width: 23px;
+    height: 12px;
+
+    border: 1.8px solid #111;
+    border-bottom: none;
+
+    border-radius: 14px 14px 0 0;
+
+    position: absolute;
+    bottom: 0;
+    left: 1px;
+}
+
+
+/* CART */
+
+.cart-icon {
+    width: 25px;
+    height: 22px;
+
+    border: 2px solid #111;
+    border-top: none;
+
+    display: block;
+
+    position: relative;
+
+    transform: skew(-5deg);
+}
+
+.cart-icon::before {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border: 2px solid #111;
+    border-bottom: none;
+
+    left: -5px;
+    top: -5px;
+}
+
+.cart-icon::after {
+    content: "0";
+
+    position: absolute;
+
+    width: 19px;
+    height: 19px;
+
+    background: #000;
+    color: #fff;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    top: -13px;
+    right: -12px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 410px;
+
+    display: grid;
+    grid-template-columns: 52% 48%;
+}
+
+
+/* HERO LEFT */
+
+.hero-content {
+    background: #f0efed;
+
+    padding: 50px 9%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.collection {
+    font-size: 18px;
+    font-weight: bold;
+
+    letter-spacing: 9px;
+
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 100px;
+    line-height: 0.95;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-size: 20px;
+
+    letter-spacing: 8px;
+
+    margin-bottom: 22px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.6;
+
+    max-width: 450px;
+
+    margin-bottom: 18px;
+}
+
+
+/* SHOP BUTTON */
+
+.shop-btn {
+    width: 174px;
+
+    background: #000;
+    color: #fff;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    padding: 14px 20px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background: #333;
+}
+
+
+/* HERO IMAGE */
+
+.hero-image {
+    background-image:
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5DdcaXFo-8Cpmt0VlP76_TNRWI0FAdB-7qNi3kb5Ryg&s=10");
+
+    background-size: cover;
+    background-position: center;
+
+    min-height: 410px;
+
+    position: relative;
+}
+
+
+/* SLIDER DOTS */
+
+.slider-dots {
+    position: absolute;
+
+    bottom: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 14px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #c5c5c5;
+}
+
+.dot.active {
+    background: #000;
+}
+
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.products {
+    padding: 22px 7% 28px;
+}
+
+.section-title {
+    text-align: center;
+
+    font-size: 30px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 35px;
+
+    position: relative;
+}
+
+.section-title::after {
+    content: "";
+
+    width: 75px;
+    height: 2px;
+
+    background: #111;
+
+    position: absolute;
+
+    bottom: -13px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+
+/* PRODUCT GRID */
+
+.products-grid {
+    max-width: 1250px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 34px;
+}
+
+
+/* PRODUCT CARD */
+
+.product {
+    min-height: 275px;
+
+    display: grid;
+
+    grid-template-columns: 42% 58%;
+
+    overflow: hidden;
+
+    border: 1px solid #ddd;
+
+    border-radius: 9px;
+
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+
+    background: #fff;
+}
+
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    width: 100%;
+    height: 100%;
+
+    min-height: 275px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* PRODUCT INFO */
+
+.product-info {
+    padding: 28px 38px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-info h3 {
+    font-size: 22px;
+
+    margin-bottom: 8px;
+}
+
+.product-type {
+    font-size: 16px;
+
+    color: #666;
+
+    margin-bottom: 40px;
+}
+
+.price {
+    font-size: 28px;
+
+    font-weight: bold;
+
+    margin-bottom: 23px;
+}
+
+
+/* ADD BUTTON */
+
+.add-btn {
+    width: 183px;
+
+    background: #000;
+    color: #fff;
+
+    border: none;
+
+    padding: 12px 14px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #333;
+}
+
+
+/* =========================
+   BENEFITS
+========================= */
+
+.benefits {
+    max-width: 1250px;
+
+    margin: 0 auto 35px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+.benefit {
+    min-height: 85px;
+
+    padding: 18px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    border-right: 1px solid #ddd;
+}
+
+.benefit:last-child {
+    border-right: none;
+}
+
+
+/* BENEFIT ICON */
+
+.benefit-icon {
+    font-size: 32px;
+
+    min-width: 42px;
+
+    text-align: center;
+}
+
+.benefit h4 {
+    font-size: 15px;
+
+    margin-bottom: 7px;
+}
+
+.benefit p {
+    color: #444;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    background: #f5f5f5;
+
+    text-align: center;
+
+    padding: 70px 20px;
+}
+
+.about h2 {
+    font-size: 35px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #555;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    text-align: center;
+
+    padding: 70px 20px;
+}
+
+.contact h2 {
+    font-size: 35px;
+
+    margin-bottom: 20px;
+}
+
+.contact p {
+    color: #555;
+}
+
+.instagram {
+    display: inline-block;
+
+    margin-top: 25px;
+
+    padding: 14px 35px;
+
+    background: #000;
+    color: #fff;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   CART PANEL
+========================= */
+
+.cart-panel {
+    position: fixed;
+
+    top: 0;
+    right: -430px;
+
+    width: 410px;
+    max-width: 90%;
+
+    height: 100vh;
+
+    background: #fff;
+
+    z-index: 2000;
+
+    padding: 30px;
+
+    box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+
+    transition: 0.35s;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.close-cart {
+    border: none;
+
+    background: none;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.cart-items {
+    margin-top: 20px;
+}
+
+.cart-item {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eee;
+}
+
+.cart-total {
+    margin-top: 30px;
+
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+.checkout {
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 20px;
+
+    background: #000;
+
+    color: #fff;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #000;
+
+    color: #fff;
+
+    text-align: center;
+
+    padding: 28px;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .nav-links {
+        gap: 25px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 60px 8%;
+    }
+
+    .hero-image {
+        min-height: 450px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr 1fr;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .benefit:nth-child(2) {
+        border-right: none;
+    }
+
+    .benefit:nth-child(1),
+    .benefit:nth-child(2) {
+        border-bottom: 1px solid #ddd;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    nav {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 35px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-icons {
+        gap: 20px;
+    }
+
+    .hero h1 {
+        font-size: 70px;
+    }
+
+    .collection {
+        font-size: 14px;
+        letter-spacing: 5px;
+    }
+
+    .hero h2 {
+        font-size: 16px;
+        letter-spacing: 5px;
+    }
+
+    .product {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 350px;
+    }
+
+    .product-info {
+        padding: 30px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit {
+        border-right: none !important;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .benefit:last-child {
+        border-bottom: none;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .top-bar {
+        font-size: 11px;
+    }
+
+    .hero-content {
+        padding: 50px 25px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .hero-image {
+        min-height: 350px;
+    }
+
+    .products {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .product-info h3 {
+        font-size: 20px;
+    }
+
+    .price {
+        font-size: 25px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     TOP BAR
+========================= -->
+
+<div class="top-bar">
+    FREE SHIPPING ON ORDERS OVER 1000 EGP
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        RYVO
+    </div>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#">HOME</a>
+        </li>
+
+        <li>
+            <a href="#shop">SHOP</a>
+        </li>
+
+        <li>
+            <a href="#about">ABOUT US</a>
+        </li>
+
+        <li>
+            <a href="#contact">CONTACT</a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-icons">
+
+        <button class="icon-btn" title="Search">
+            <span class="search-icon"></span>
+        </button>
+
+        <button class="icon-btn" title="Account">
+            <span class="user-icon"></span>
+        </button>
+
+        <button
+            class="icon-btn"
+            title="Cart"
+            onclick="openCart()"
+        >
+            <span class="cart-icon"></span>
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+        <div class="collection">
+            NEW COLLECTION
+        </div>
+
+        <h1>
+            RYVO
+        </h1>
+
+        <h2>
+            WEAR YOUR WAY.
+        </h2>
+
+        <p>
+            Minimal style. Maximum impact.<br>
+            Made for everyday legends.
+        </p>
+
+        <a
+            href="#shop"
+            class="shop-btn"
+        >
+            SHOP NOW
+        </a>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <div class="slider-dots">
+
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRODUCTS
+========================= -->
+
+<section
+    class="products"
+    id="shop"
+>
+
+    <h2 class="section-title">
+        NEW ARRIVALS
+    </h2>
+
+
+    <div class="products-grid">
+
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product">
+
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPOvG06GctcL2dxFh-enKsIhz1nOp5PlHMSJBBubipsA&s=10"
+                class="product-image"
+                alt="White Distance Set"
+            >
+
+
+            <div class="product-info">
+
+                <h3>
+                    WHITE DISTANCE SET
+                </h3>
+
+                <div class="product-type">
+                   Navy Blue Polo Shirt + Cream Shorts
+                </div>
+
+                <div class="price">
+                    430 EGP
+                </div>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart('NAVY COLLAR SET',399)"
+                >
+                    ADD TO CART &nbsp; 
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product">
+
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQboo1OKTGafHk3qYHshttItsPv3SbZyRKZQUuNRKYKEw&s=10
+"
+                class="product-image"
+                alt="Black Hand Set"
+            >
+
+
+            <div class="product-info">
+
+                <h3>
+                    BLACK HAND SET
+                </h3>
+
+                <div class="product-type">
+                    T-SHIRT + PANTS
+                </div>
+
+                <div class="price">
+                    370 EGP
+                </div>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart('BLACK HAND SET',370)"
+                >
+                    ADD TO CART &nbsp; 
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BENEFITS
+========================= -->
+
+<section class="benefits">
+
+
+    <div class="benefit">
+
+        <div class="benefit-icon">
+            
+        </div>
+
+        <div>
+
+            <h4>
+                FAST DELIVERY
+            </h4>
+
+            <p>
+                2 - 4 Business Days
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="benefit">
+
+        <div class="benefit-icon">
+           
+        </div>
+
+        <div>
+
+            <h4>
+                PREMIUM QUALITY
+            </h4>
+
+            <p>
+                Best materials
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="benefit">
+
+        <div class="benefit-icon">
+            
+        </div>
+
+        <div>
+
+            <h4>
+                SECURE PAYMENT
+            </h4>
+
+            <p>
+                100% Secure Checkout
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="benefit">
+
+        <div class="benefit-icon">
+            
+        </div>
+
+        <div>
+
+            <h4>
+                24/7 SUPPORT
+            </h4>
+
+            <p>
+                We're here to help
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section
+    class="about"
+    id="about"
+>
+
+    <h2>
+        ABOUT RYVO
+    </h2>
+
+    <p>
+
+        RYVO is a modern clothing brand built
+        around simple designs, comfortable fits,
+        and a unique streetwear attitude.
+
+        <br><br>
+
+        Wear Your Way.
+
+    </p>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section
+    class="contact"
+    id="contact"
+>
+
+    <h2>
+        CONTACT US
+    </h2>
+
+    <p>
+        Follow RYVO and stay updated with our latest collection.
+    </p>
+
+
+    <a
+        href="https://instagram.com/"
+        target="_blank"
+        class="instagram"
+    >
+        INSTAGRAM
+    </a>
+
+</section>
+
+
+<!-- =========================
+     CART
+========================= -->
+
+<div
+    class="cart-panel"
+    id="cartPanel"
+>
+
+    <div class="cart-header">
+
+        <h2>
+            YOUR CART
+        </h2>
+
+        <button
+            class="close-cart"
+            onclick="closeCart()"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        class="cart-items"
+        id="cartItems"
+    >
+        Your cart is empty.
+    </div>
+
+
+    <div class="cart-total">
+
+        TOTAL:
+        <span id="cartTotal">
+            0
+        </span>
+        EGP
+
+    </div>
+
+
+    <button
+        class="checkout"
+        onclick="checkout()"
+    >
+        CHECKOUT
+    </button>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    © 2026 RYVO — WEAR YOUR WAY.
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+let cart = [];
+
+
+/* ADD TO CART */
+
+function addToCart(name, price) {
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    updateCart();
+
+    openCart();
+}
+
+
+/* UPDATE CART */
+
+function updateCart() {
+
+    const cartItems =
+        document.getElementById("cartItems");
+
+    const cartTotal =
+        document.getElementById("cartTotal");
+
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+            "Your cart is empty.";
+
+    } else {
+
+        cartItems.innerHTML = "";
+
+        cart.forEach(function(item, index) {
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "cart-item";
+
+            div.innerHTML = `
+
+                <span>
+                    ${item.name}
+                </span>
+
+                <strong>
+                    ${item.price} EGP
+                </strong>
+
+            `;
+
+            cartItems.appendChild(div);
+
+        });
+
+    }
+
+
+    let total = 0;
+
+    cart.forEach(function(item) {
+
+        total += item.price;
+
+    });
+
+
+    cartTotal.textContent = total;
+}
+
+
+/* OPEN CART */
+
+function openCart() {
+
+    document
+        .getElementById("cartPanel")
+        .classList.add("open");
+
+}
+
+
+/* CLOSE CART */
+
+function closeCart() {
+
+    document
+        .getElementById("cartPanel")
+        .classList.remove("open");
+
+}
+
+
+/* CHECKOUT */
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty.");
+
+        return;
+    }
+
+
+    alert(
+        "Your order is ready. Checkout will be connected soon."
+    );
+
+}
+
+
+/* INITIALIZE */
+
+updateCart();
+
+</script>
+
+</body>
+</html>
